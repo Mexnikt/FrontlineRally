@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 16cc1953eb5c80b4785015153720f017
+labels:
+- Vegetation
+- Shader
+- Grass
+- DirectX11
+- GrassShader
+- StixGames
+timeCreated: 1445688404
+licenseType: Store
+NativeFormatImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Example/Example/Material/TrailInteraction.mat
+  uploadId: 870780

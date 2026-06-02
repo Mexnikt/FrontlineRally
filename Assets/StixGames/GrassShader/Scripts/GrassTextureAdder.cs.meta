@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 8413727690642784298216ca96a38d05
+timeCreated: 1430222932
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Scripts/GrassTextureAdder.cs
+  uploadId: 870780

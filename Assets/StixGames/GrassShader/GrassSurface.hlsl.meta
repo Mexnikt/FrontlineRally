@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 2a3bd4307c008b045bf867957242b91f
+timeCreated: 1438781239
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/GrassSurface.hlsl
+  uploadId: 870780

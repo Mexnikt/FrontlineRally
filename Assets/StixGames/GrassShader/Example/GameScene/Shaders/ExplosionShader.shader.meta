@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 166404cbbebfbf7498cd278b7ed15cf7
+timeCreated: 1554720637
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Example/GameScene/Shaders/ExplosionShader.shader
+  uploadId: 870780

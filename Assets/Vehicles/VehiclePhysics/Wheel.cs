@@ -19,14 +19,13 @@ public class VehicleWheelDrive : MonoBehaviour
     [Tooltip("Check these boxes to decide which wheels receive engine power")]
     public bool[] drivableWheels;
 
-    // --- INTEGRATION FIELDS (From Snippet) ---
     [Header("Friction Memory (Integration)")]
     public bool useIntegration = true;
     public float relaxLng = 0.1f;
     public float relaxLat = 0.1f;
     public float vLow = 0.2f;
     public float lngMu = 1.0f;
-    public float latMu = 1.0f;  
+    public float latMu = 1.0f;
 
     [Tooltip("X-axis: Slip Ratio (0 to 1). Y-axis: Friction Multiplier (0 to 1)")]
     public AnimationCurve lngSlipCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
@@ -42,12 +41,12 @@ public class VehicleWheelDrive : MonoBehaviour
 
     [Header("Individual Wheel Data")]
     public float[] wheelRPMs;
-    public bool[] wheelSlippingStates;     
+    public bool[] wheelSlippingStates;
 
     private Rigidbody rb;
     private PlayerControls controls;
     private float[] visualRotationAngles;
-
+    private bool[] wasGroundedLastFrame;
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -68,6 +67,8 @@ public class VehicleWheelDrive : MonoBehaviour
 
             lngSlips = new float[numWheels];
             latSlips = new float[numWheels];
+
+            wasGroundedLastFrame = new bool[numWheels];
 
             if (steerableWheels.Length != numWheels) steerableWheels = new bool[numWheels];
             if (drivableWheels.Length != numWheels)
@@ -149,16 +150,47 @@ public class VehicleWheelDrive : MonoBehaviour
 
         bool isGrounded = Physics.Raycast(anchor.position, -anchor.up, out RaycastHit hit, suspension.settings.maxLength);
 
+        // --- FIX 1: Move Torque calculation UP so airborne wheels can use it ---
+        float gearDir = (transmission.currentGear == -1) ? -1f : (transmission.currentGear == 0) ? 0f : 1f;
+        float appliedTorque = drivableWheels[index] ? availableTorque * gearDir : 0f;
+
         if (!isGrounded)
         {
             lngSlips[index] = 0f;
             latSlips[index] = 0f;
             wheelSlippingStates[index] = false;
 
-            if (brakeInput > 0.05f) wheelRPMs[index] = Mathf.MoveTowards(wheelRPMs[index], 0f, 1000f * Time.fixedDeltaTime);
-            else wheelRPMs[index] = Mathf.MoveTowards(wheelRPMs[index], 0f, 15f * Time.fixedDeltaTime);
+            if (brakeInput > 0.05f)
+            {
+                wheelRPMs[index] = Mathf.MoveTowards(wheelRPMs[index], 0f, 1000f * Time.fixedDeltaTime);
+            }
+            else
+            {
+                // --- FIX 2: Apply Engine Torque in the air ---
+                float wheelInertia = 2.5f;
+                float angularAcceleration = appliedTorque / wheelInertia;
+                float targetRPM = wheelRPMs[index] + (angularAcceleration * Time.fixedDeltaTime) * 9.55f;
+
+                if (Mathf.Abs(appliedTorque) > 0.1f)
+                    wheelRPMs[index] = Mathf.Lerp(wheelRPMs[index], targetRPM, 15f * Time.fixedDeltaTime);
+                else
+                    wheelRPMs[index] = Mathf.MoveTowards(wheelRPMs[index], 0f, 15f * Time.fixedDeltaTime); // bearing drag
+            }
+            wasGroundedLastFrame[index] = false;
             return;
         }
+
+        // --- ADDED: TOUCHDOWN MOMENTUM DAMPENING ---
+        // If we were airborne last frame but are grounded now, force wheel RPM to match ground speed
+        if (!wasGroundedLastFrame[index])
+        {
+            // Convert linear speed relative to ground into angular RPM: RPM = (V / (2 * pi * R)) * 60
+            float targetGroundRPM = (contactLngVelocity / (2f * Mathf.PI * settings.wheelRadius)) * 60f;
+
+            // A 0.85 Lerp factor simulates the heavy rubber instantly biting into the dirt and bleeding energy
+            wheelRPMs[index] = Mathf.Lerp(wheelRPMs[index], targetGroundRPM, 0.85f);
+        }
+        wasGroundedLastFrame[index] = true; // Save state for grounded frame
 
         float wheelSurfaceSpeed = (wheelRPMs[index] / 60f) * (2f * Mathf.PI * settings.wheelRadius);
         float vWheelDelta = wheelSurfaceSpeed - contactLngVelocity;
@@ -200,24 +232,18 @@ public class VehicleWheelDrive : MonoBehaviour
         rb.AddForceAtPosition(anchor.forward * finalLngForce + anchor.right * finalLatForce, anchor.position);
 
         // --- 4. UPDATE WHEEL RPM ---
-        float gearDir = (transmission.currentGear == -1) ? -1f : (transmission.currentGear == 0) ? 0f : 1f;
-        float appliedTorque = drivableWheels[index] ? availableTorque * gearDir : 0f;
+        // (Removed duplicate gearDir and appliedTorque declarations here)
 
-        // FIX 1: Clamp the friction torque. This prevents the physics engine from calculating 
-        // an impossibly high friction force that instantly stops the wheel and causes RPM jitter.
         float rawFrictionTorque = finalLngForce * settings.wheelRadius;
-        float maxFrictionLimit = Mathf.Abs(appliedTorque) + 200f; // Allow some overhead, but cap it
+        float maxFrictionLimit = Mathf.Abs(appliedTorque) + 200f;
         float frictionTorque = Mathf.Clamp(rawFrictionTorque, -maxFrictionLimit, maxFrictionLimit);
 
         float netTorque = appliedTorque - frictionTorque;
 
-        // FIX 2: Total rest stabilization
         if (brakeInput > 0.05f && Mathf.Abs(contactLngVelocity) < 0.2f)
         {
             wheelRPMs[index] = 0f;
 
-            // If we are braked, nearly stopped, and not applying gas, forcefully bleed 
-            // the Rigidbody's velocity. This acts like an electronic parking brake and kills the resting shake.
             if (appliedTorque == 0)
             {
                 rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Vector3.zero, Time.fixedDeltaTime * 2.5f);
@@ -233,9 +259,6 @@ public class VehicleWheelDrive : MonoBehaviour
             float wheelInertia = 2.5f;
             float angularAcceleration = netTorque / wheelInertia;
 
-            // FIX 3: Low-Pass Filter on Acceleration. 
-            // Instead of instantly adding the delta RPM, we Lerp towards it. 
-            // This completely smooths out the high-frequency ping-pong jitter on the UI and visual wheels.
             float targetRPM = wheelRPMs[index] + (angularAcceleration * Time.fixedDeltaTime) * 9.55f;
             wheelRPMs[index] = Mathf.Lerp(wheelRPMs[index], targetRPM, 15f * Time.fixedDeltaTime);
         }
@@ -268,14 +291,12 @@ public class VehicleWheelDrive : MonoBehaviour
         bool anyWheelSlipping = false;
         float maximumSlipValue = 0f;
 
-        // Loop through all wheels to verify if any are sliding and record the worst slide
         for (int i = 0; i < wheelSlippingStates.Length; i++)
         {
             if (wheelSlippingStates[i])
             {
                 anyWheelSlipping = true;
 
-                // Track how bad the slip is to modulate the volume dynamically
                 float combinedSlip = Mathf.Max(Mathf.Abs(lngSlips[i]), Mathf.Abs(latSlips[i]));
                 if (combinedSlip > maximumSlipValue) maximumSlipValue = combinedSlip;
             }
@@ -283,19 +304,14 @@ public class VehicleWheelDrive : MonoBehaviour
 
         if (anyWheelSlipping && currentVehicleSpeedKPH > 3f)
         {
-            // If it's not playing, start looping it
             if (!screechSource.isPlaying) screechSource.Play();
 
-            // Modulate volume based on how hard the tires are breaking traction
             float targetVolume = Mathf.Clamp(maximumSlipValue, 0.1f, 1.0f);
             screechSource.volume = Mathf.MoveTowards(screechSource.volume, targetVolume, screechFadeSpeed * Time.deltaTime);
-
-            // Slightly alter pitch based on speed to give it a realistic dynamic response
             screechSource.pitch = Mathf.Lerp(0.9f, 1.1f, currentVehicleSpeedKPH / 120f);
         }
         else
         {
-            // No wheels are sliding. Smoothly fade audio out to prevent annoying instant clip cuts.
             screechSource.volume = Mathf.MoveTowards(screechSource.volume, 0f, screechFadeSpeed * 1.5f * Time.deltaTime);
 
             if (screechSource.volume <= 0.01f && screechSource.isPlaying)

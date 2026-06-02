@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: f0bd4d9879d578d4a8d008085f0ed2e6
+labels:
+- Vegetation
+- Shader
+- Grass
+- DirectX11
+- GrassShader
+- StixGames
+timeCreated: 1440062134
+licenseType: Store
+DefaultImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Example/Example/GrassShowcase.unity
+  uploadId: 870780

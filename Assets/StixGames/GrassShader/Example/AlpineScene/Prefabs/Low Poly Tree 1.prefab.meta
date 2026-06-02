@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 71163036a5a85134e80d2fbd79e65efb
+timeCreated: 1550765646
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Example/AlpineScene/Prefabs/Low Poly Tree
+    1.prefab
+  uploadId: 870780

@@ -74,7 +74,7 @@ public class Engine : MonoBehaviour
         activeMaxRPM = settings.maxRPM;
         if (transmission != null && transmission.currentGear == -1)
         {
-            activeMaxRPM = Mathf.Min(settings.maxRPM, 2800f);
+            activeMaxRPM = Mathf.Min(settings.maxRPM, settings.backwardRPM);
         }
 
         float targetRPM = Mathf.Lerp(settings.idleRPM, activeMaxRPM + 100f, throttleInput);

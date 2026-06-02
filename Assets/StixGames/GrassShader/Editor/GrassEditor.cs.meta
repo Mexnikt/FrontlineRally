@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2980422bde0ef8145a025ffcebfee895
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Editor/GrassEditor.cs
+  uploadId: 870780

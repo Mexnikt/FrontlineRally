@@ -7,7 +7,6 @@ public class LinearRoadManager : MonoBehaviour
     public RoadPiece startPiece;
     public RoadPiece endPiece;
     public RoadPiece[] roadPrefabs;
-    public Transform playerTransform;
 
     public bool isEndlessMode = false;
     [Tooltip("Length of the track")]
@@ -19,11 +18,13 @@ public class LinearRoadManager : MonoBehaviour
     public int roadBuffer = 2;
     [Header("Generation Rules")]
     public int maxTurnDeviation = 2;
+    public int minStraightAfterTurn = 2;
 
     private Queue<RoadPiece> activeRoads = new Queue<RoadPiece>();
     private Vector3 nextSpawnPosition;
     private Quaternion nextSpawnRotation;
     private int turnBalanceScore = 0;
+    private int straightsNeededBeforeNextTurn = 0;
 
     // Tracks total pieces instantiated forward to know when to spawn the finish line
     private int totalSpawnedPiecesCount = 0;
@@ -32,8 +33,6 @@ public class LinearRoadManager : MonoBehaviour
 
     void Start()
     {
-        if (playerTransform == null) playerTransform = Camera.main.transform;
-
         BuildInitialTrackWithBuffer();
     }
 
@@ -175,6 +174,13 @@ public class LinearRoadManager : MonoBehaviour
 
     RoadPiece GetValidRoadPrefab()
     {
+        // --- ADDED: Rule Enforcement ---
+        // If we still owe straight sections following a turn, force a straight piece immediately
+        if (straightsNeededBeforeNextTurn > 0)
+        {
+            return GetStraightRoadPrefab();
+        }
+
         List<RoadPiece> validPieces = new List<RoadPiece>();
         foreach (RoadPiece prefab in roadPrefabs)
         {
@@ -216,7 +222,6 @@ public class LinearRoadManager : MonoBehaviour
         return validPieces[Random.Range(0, validPieces.Count)];
     }
 
-    // Secondary fallback handler to guarantee absolute asset isolation
     RoadPiece GetSafeFallback()
     {
         foreach (RoadPiece prefab in roadPrefabs)
@@ -228,6 +233,18 @@ public class LinearRoadManager : MonoBehaviour
 
     void UpdateTurnTrackers(RoadPiece piece)
     {
+        // --- ADDED: Manage Straight Tracking Logic ---
+        if (piece.rigthTurn || piece.leftTurn)
+        {
+            // Reset the debt counter back to your inspector setting
+            straightsNeededBeforeNextTurn = minStraightAfterTurn;
+        }
+        else
+        {
+            // Successfully spawned a straight piece, decrement the counter down to zero
+            if (straightsNeededBeforeNextTurn > 0) straightsNeededBeforeNextTurn--;
+        }
+
         if (piece.rigthTurn) turnBalanceScore++;
         else if (piece.leftTurn) turnBalanceScore--;
         else

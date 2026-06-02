@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f3af5222cfde3e47b1b0b4c054ae934, type: 3}
+  m_Name: CollisionSettings
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSettings
+  lowImpact:
+  - {fileID: 8300000, guid: 2a12eddd65afae24eba06d4cab0ae8d0, type: 3}
+  - {fileID: 8300000, guid: 8e99c9c8b6ce2534f9404b702d78fbcb, type: 3}
+  mediumImpact:
+  - {fileID: 8300000, guid: a00a98da7aad561448326b41f29a2c73, type: 3}
+  - {fileID: 8300000, guid: 97f79645ceff63c40bd5b39c9d1d646b, type: 3}
+  - {fileID: 8300000, guid: 26d34cc76979d124e8541ab4bc66640c, type: 3}
+  - {fileID: 8300000, guid: 8dddc00095461ce45bae09f2b1fff36f, type: 3}
+  highImpact:
+  - {fileID: 8300000, guid: cb5ce40cb546bec42913bf1acd9b695f, type: 3}
+  - {fileID: 8300000, guid: 13f64dab5db6478419247d9c59e7b40a, type: 3}
+  - {fileID: 8300000, guid: e67a3dcc77f346f46b680ec876477ee4, type: 3}
+  - {fileID: 8300000, guid: 92bc023b886338a438f7c6fd0a5459c2, type: 3}
+  - {fileID: 8300000, guid: 1247541db3746044ba82b8213ce70c45, type: 3}
+  lowImpactSpeed: 10
+  highImpactSpeed: 40

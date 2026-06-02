@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 2707f229767a4b841ab163ecfc2bbb97
+timeCreated: 1456051160
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/GrassLighting.hlsl
+  uploadId: 870780

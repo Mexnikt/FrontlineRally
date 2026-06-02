@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b6826f088fc315843bc3a3897f767795
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures: []
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/GrassFallbackShaderURP.shader
+  uploadId: 870780

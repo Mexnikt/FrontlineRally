@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 7a615a0ca7ed2bd46bb82611a5f8216b
+timeCreated: 1449739702
+licenseType: Store
+ShaderImporter:
+  defaultTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Camera-DepthNormalTexture.shader
+  uploadId: 870780

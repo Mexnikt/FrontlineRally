@@ -1,0 +1,10 @@
+fileFormatVersion: 2
+guid: 99a96ec5f20f407e846c96b487fcda7b
+timeCreated: 1758877744
+AssetOrigin:
+  serializedVersion: 1
+  productId: 36335
+  packageName: DirectX 11 Grass Shader
+  packageVersion: 2.10.3
+  assetPath: Assets/StixGames/GrassShader/Editor/GrassDensityCenterOverrideEditor.cs
+  uploadId: 870780

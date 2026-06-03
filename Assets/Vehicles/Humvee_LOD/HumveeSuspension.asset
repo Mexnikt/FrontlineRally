@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a711cbd9618c09b478a238d19182d034, type: 3}
+  m_Name: HumveeSuspension
+  m_EditorClassIdentifier: Assembly-CSharp::SuspensionSettings
+  minLength: 0.6
+  neutralLength: 0.85
+  maxLength: 0.93
+  springStrength: 70000
+  springDamper: 5000
+  extensionSpeed: 5
+  compressionSpeed: 50
+  fanAngle: 10
+  angledRayWeight: 0.3
+  suspensionClips:
+  - {fileID: 8300000, guid: 640ece1736301be4aa01a1deea5d70cd, type: 3}
+  - {fileID: 8300000, guid: 22fe1481ba2253047bab05264144dd9e, type: 3}
+  - {fileID: 8300000, guid: 55488ea2fd873ab4ea5f1c4c88190344, type: 3}
+  audioCooldown: 0.5
+  compressionSoundThreshold: 0.7

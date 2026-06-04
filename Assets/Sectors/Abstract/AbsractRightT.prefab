@@ -683,7 +683,7 @@ GameObject:
   - component: {fileID: 7718132510681748845}
   - component: {fileID: 6625000768622312047}
   m_Layer: 0
-  m_Name: CityRightT
+  m_Name: AbsractRightT
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

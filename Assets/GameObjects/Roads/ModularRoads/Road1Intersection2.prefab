@@ -112,8 +112,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.8, y: 0.3170051, z: 0.25180665}
-  m_Center: {x: 0, y: 0.3916798, z: 0}
+  m_Size: {x: 9.8, y: 1.0644081, z: 0.25180665}
+  m_Center: {x: 0, y: 0.01797828, z: 0}
 --- !u!54 &5857707239197817531
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -386,8 +386,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2518051, y: 0.31700504, z: 9.8}
-  m_Center: {x: 0, y: 0.39167982, z: 0}
+  m_Size: {x: 0.2518051, y: 1.0327201, z: 9.8}
+  m_Center: {x: 0, y: 0.033822328, z: 0}
 --- !u!54 &8108759790656521793
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -540,8 +540,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2518051, y: 0.3130688, z: 9.8}
-  m_Center: {x: 0, y: 0.39364794, z: 0}
+  m_Size: {x: 0.2518051, y: 1.0649288, z: 9.8}
+  m_Center: {x: 0, y: 0.017717957, z: 0}
 --- !u!54 &3336518911434118454
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -809,8 +809,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2518051, y: 0.3130688, z: 9.800005}
-  m_Center: {x: 0, y: 0.39364794, z: 0}
+  m_Size: {x: 0.2518051, y: 1.0717123, z: 9.800005}
+  m_Center: {x: 0, y: 0.014326215, z: 0}
 --- !u!54 &6275544347980940397
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -963,8 +963,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2518051, y: 0.31700522, z: 9.800005}
-  m_Center: {x: 0, y: 0.39167973, z: 0}
+  m_Size: {x: 0.2518051, y: 1.0627432, z: 9.800005}
+  m_Center: {x: 0, y: 0.018810779, z: 0}
 --- !u!54 &1333377208206701058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1117,8 +1117,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 9.8, y: 0.32094157, z: 0.25180665}
-  m_Center: {x: 0, y: 0.38971156, z: 0}
+  m_Size: {x: 9.8, y: 1.0279142, z: 0.25180665}
+  m_Center: {x: 0, y: 0.03622526, z: 0}
 --- !u!54 &7419234996942981114
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1271,8 +1271,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2518051, y: 0.31306875, z: 9.8}
-  m_Center: {x: 0, y: 0.39364797, z: 0}
+  m_Size: {x: 0.2518051, y: 1.0325135, z: 9.8}
+  m_Center: {x: 0, y: 0.033925578, z: 0}
 --- !u!54 &8967718316792153262
 Rigidbody:
   m_ObjectHideFlags: 0

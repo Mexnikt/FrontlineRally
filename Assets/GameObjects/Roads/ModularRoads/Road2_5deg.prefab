@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 3838695753288265632}
   - component: {fileID: 1683525707449303995}
   - component: {fileID: 7208932933101964755}
+  - component: {fileID: 1911846353575511495}
+  - component: {fileID: 9044981613067699665}
   m_Layer: 0
   m_Name: Guardrail4
   m_TagString: Untagged
@@ -112,6 +114,46 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5385339, y: 0.80010796, z: 9.796658}
   m_Center: {x: 0, y: 0.15012836, z: 0}
+--- !u!54 &1911846353575511495
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550439186705472918}
+  serializedVersion: 5
+  m_Mass: 200
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &9044981613067699665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1550439186705472918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f7f4d2cef2224f3ba925daca0c0b1d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestructibleGuardrail
+  breakImpulseThreshold: 60000
 --- !u!1 &2810128719005645303
 GameObject:
   m_ObjectHideFlags: 0
@@ -124,6 +166,8 @@ GameObject:
   - component: {fileID: 5703656843819684505}
   - component: {fileID: 5469423862331772052}
   - component: {fileID: 3385497243311183635}
+  - component: {fileID: 6833732029990979042}
+  - component: {fileID: 5816366806338738793}
   m_Layer: 0
   m_Name: Guardrail2
   m_TagString: Untagged
@@ -224,6 +268,46 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.5531042, y: 0.8182854, z: 9.796103}
   m_Center: {x: 0, y: 0.14103964, z: 0}
+--- !u!54 &6833732029990979042
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2810128719005645303}
+  serializedVersion: 5
+  m_Mass: 200
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &5816366806338738793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2810128719005645303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f7f4d2cef2224f3ba925daca0c0b1d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestructibleGuardrail
+  breakImpulseThreshold: 60000
 --- !u!1 &2917680878611331499
 GameObject:
   m_ObjectHideFlags: 0
@@ -236,6 +320,8 @@ GameObject:
   - component: {fileID: 3008048008269327691}
   - component: {fileID: 8007654093332421261}
   - component: {fileID: 8225707519221857402}
+  - component: {fileID: 1530847892581165472}
+  - component: {fileID: 4299938751411099107}
   m_Layer: 0
   m_Name: Guardrail1
   m_TagString: Untagged
@@ -336,6 +422,46 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.49952635, y: 0.8099495, z: 8.491638}
   m_Center: {x: 0, y: 0.14520758, z: 0}
+--- !u!54 &1530847892581165472
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2917680878611331499}
+  serializedVersion: 5
+  m_Mass: 200
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &4299938751411099107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2917680878611331499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f7f4d2cef2224f3ba925daca0c0b1d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestructibleGuardrail
+  breakImpulseThreshold: 60000
 --- !u!1 &4555723082906161630
 GameObject:
   m_ObjectHideFlags: 0
@@ -348,6 +474,8 @@ GameObject:
   - component: {fileID: 8863937723004438775}
   - component: {fileID: 5113493699002084562}
   - component: {fileID: 8206342859802927792}
+  - component: {fileID: 8781141996076694828}
+  - component: {fileID: 7447201604824474594}
   m_Layer: 0
   m_Name: Guardrail3
   m_TagString: Untagged
@@ -448,6 +576,46 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.60159177, y: 0.807293, z: 9.793982}
   m_Center: {x: 0, y: 0.14653584, z: 0}
+--- !u!54 &8781141996076694828
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4555723082906161630}
+  serializedVersion: 5
+  m_Mass: 200
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &7447201604824474594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4555723082906161630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f7f4d2cef2224f3ba925daca0c0b1d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DestructibleGuardrail
+  breakImpulseThreshold: 60000
 --- !u!1 &5416532001160418990
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HumveeWheel
   m_EditorClassIdentifier: Assembly-CSharp::WheelSettings
   wheelRadius: 0.46
-  maxBrakeTorque: 250
+  maxBrakeTorque: 100
   maxSteeringAngle: 30
   steerSpeed: 30
   lateralGripStiffness: 15

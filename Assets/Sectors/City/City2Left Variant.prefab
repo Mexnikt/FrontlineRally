@@ -328,6 +328,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -90
       objectReference: {fileID: 0}
+    - target: {fileID: 2417500443410587120, guid: dcfac18689cd962499c7b5c9c76025d0, type: 3}
+      propertyPath: m_Convex
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2766703665477792392, guid: dcfac18689cd962499c7b5c9c76025d0, type: 3}
       propertyPath: m_Name
       value: City2Left Variant

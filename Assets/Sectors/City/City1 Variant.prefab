@@ -172,12 +172,47 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 701402790948829590, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2766703665477792392, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
       propertyPath: m_Name
       value: City1 Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4544493851174383652, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5386914316236219907, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663920720129900256, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8533277326220171889, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8640173292741785831, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+      propertyPath: m_LODs.Array.data[1].renderers.Array.data[0].renderer
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5496322673524676690, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 8409339371204570935, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 820870099268111568, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 5196689748939951751, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 4453280309700532384, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 8445511650533167203, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 8445589627161407411, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 4453362690264344432, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 5196844828518052183, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 5496150099271540342, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
+    - {fileID: 820633728746835790, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 664096214393155620, guid: 7e0d2b515c5c5eb429c63747b1281820, type: 3}
       insertIndex: -1

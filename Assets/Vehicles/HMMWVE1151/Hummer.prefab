@@ -2775,7 +2775,7 @@ GameObject:
   - component: {fileID: 5503704003323869366}
   - component: {fileID: 8111822655492108554}
   - component: {fileID: 8217957409211196776}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Shifter1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2970,7 +2970,7 @@ Transform:
   m_GameObject: {fileID: 1849173850752500197}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.70799994, y: 0.658, z: 0.22900003}
+  m_LocalPosition: {x: -0.70799994, y: 0.64, z: 0.22900003}
   m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4111,13 +4111,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2440087543642164988}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7010574, y: 0.092296004, z: -0.092296004, w: 0.7010574}
-  m_LocalPosition: {x: -0.00028342355, y: -0.0011122389, z: 0}
+  m_LocalRotation: {x: -0.69539523, y: 0.12816206, z: -0.12816206, w: 0.69539523}
+  m_LocalPosition: {x: -0.00028359095, y: -0.0011131082, z: -0.000011177618}
   m_LocalScale: {x: 74.64149, y: 47.846527, z: 73.0667}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6254009528541067068}
-  m_LocalEulerAnglesHint: {x: -75, y: 90, z: -90}
+  m_LocalEulerAnglesHint: {x: -69.115, y: 90, z: -90}
 --- !u!20 &8731632607085284911
 Camera:
   m_ObjectHideFlags: 0
@@ -4150,8 +4150,8 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.1
-  far clip plane: 100
-  field of view: 60
+  far clip plane: 150
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -5474,7 +5474,7 @@ GameObject:
   - component: {fileID: 6010111722044970571}
   m_Layer: 0
   m_Name: DriverCam
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13414,7 +13414,7 @@ Transform:
   m_GameObject: {fileID: 8778003641598257765}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.51487756, z: 0.7832793}
+  m_LocalPosition: {x: -0, y: 0.51487756, z: 0.726}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

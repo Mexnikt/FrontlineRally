@@ -16,8 +16,8 @@ MonoBehaviour:
   mouseSensitivityY: 0.05
   minimumY: -60
   maximumY: 60
-  minimumX: -90
-  maximumX: 90
+  minimumX: -100
+  maximumX: 100
   stiffness: 10
   damping: 2
   lateralG: 0.1

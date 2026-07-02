@@ -26,14 +26,20 @@ public class FPVDrone : MonoBehaviour
 
     [Header("Kamikaze Mechanics")]
     [Range(0f, 1f)]
-    [SerializeField] private float chargeTurningMultiplier = 0.15f; 
+    [SerializeField] private float chargeTurningMultiplier = 0.15f;
     [SerializeField] private float chargeThrustMultiplier = 1.6f;
 
+    [Header("Blades and FX")]
+    [SerializeField] private GameObject[] bladeVisuals;
+    [SerializeField] private float bladeSpinSpeed = 720f; // Degrees per second
+
+    private AudioSource audioSource;
     private Rigidbody rb;
     private Vector3 currentLookDirection;
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody>();
         rb.useGravity = false; 
         
@@ -62,6 +68,14 @@ public class FPVDrone : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        foreach (GameObject blade in bladeVisuals)
+        {
+            blade.transform.Rotate(Vector3.forward, bladeSpinSpeed * Time.deltaTime);
+        }
+    }
+
     void FixedUpdate()
     {
         if (target == null)
@@ -84,12 +98,20 @@ public class FPVDrone : MonoBehaviour
                 Vector3 targetPosition = target.position + (Vector3.left * centerOffset) + (Vector3.up * heightOffset);    
                 Vector3 moveDirection = (targetPosition - transform.position).normalized;        
                 rb.AddForce(moveDirection * thrustPower, ForceMode.Acceleration);
+                if (audioSource != null)
+                {
+                    audioSource.pitch = 1f;
+                }
             }
             else
             {
                 Vector3 targetPosition = target.position;            
                 Vector3 moveDirection = (targetPosition - transform.position).normalized;
                 rb.AddForce(moveDirection * (thrustPower * chargeThrustMultiplier), ForceMode.Acceleration);
+                if (audioSource != null)
+                {
+                    audioSource.pitch = Mathf.Lerp(audioSource.pitch, 2f, Time.fixedDeltaTime * 2f);
+               }
             }       
         }
     }

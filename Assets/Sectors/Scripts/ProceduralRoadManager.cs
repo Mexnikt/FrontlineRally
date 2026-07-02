@@ -154,7 +154,7 @@ public class LinearRoadManager : MonoBehaviour
             // Avoid spawning the exact same prefab twice in a row if there are alternatives
             if (prefab == lastSpawnedPrefab && roadPrefabs.Length > 3) continue;
 
-            if (!prefab.rigthTurn && !prefab.leftTurn)
+            if (!prefab.rightTurn && !prefab.leftTurn)
                 straights.Add(prefab);
         }
 
@@ -164,7 +164,7 @@ public class LinearRoadManager : MonoBehaviour
             foreach (RoadPiece prefab in roadPrefabs)
             {
                 if (prefab == startPiece || prefab == endPiece) continue;
-                if (!prefab.rigthTurn && !prefab.leftTurn) straights.Add(prefab);
+                if (!prefab.rightTurn && !prefab.leftTurn) straights.Add(prefab);
             }
         }
 
@@ -190,10 +190,10 @@ public class LinearRoadManager : MonoBehaviour
             if (prefab == lastSpawnedPrefab && roadPrefabs.Length > 2) continue;
 
             int potentialScore = turnBalanceScore;
-            if (prefab.rigthTurn) potentialScore++;
+            if (prefab.rightTurn) potentialScore++;
             else if (prefab.leftTurn) potentialScore--;
 
-            if (potentialScore > maxTurnDeviation && prefab.rigthTurn) continue;
+            if (potentialScore > maxTurnDeviation && prefab.rightTurn) continue;
             if (potentialScore < -maxTurnDeviation && prefab.leftTurn) continue;
 
             validPieces.Add(prefab);
@@ -208,10 +208,10 @@ public class LinearRoadManager : MonoBehaviour
                 if (prefab == startPiece || prefab == endPiece) continue;
 
                 int potentialScore = turnBalanceScore;
-                if (prefab.rigthTurn) potentialScore++;
+                if (prefab.rightTurn) potentialScore++;
                 else if (prefab.leftTurn) potentialScore--;
 
-                if (potentialScore > maxTurnDeviation && prefab.rigthTurn) continue;
+                if (potentialScore > maxTurnDeviation && prefab.rightTurn) continue;
                 if (potentialScore < -maxTurnDeviation && prefab.leftTurn) continue;
 
                 validPieces.Add(prefab);
@@ -234,7 +234,7 @@ public class LinearRoadManager : MonoBehaviour
     void UpdateTurnTrackers(RoadPiece piece)
     {
         // --- ADDED: Manage Straight Tracking Logic ---
-        if (piece.rigthTurn || piece.leftTurn)
+        if (piece.rightTurn || piece.leftTurn)
         {
             // Reset the debt counter back to your inspector setting
             straightsNeededBeforeNextTurn = minStraightAfterTurn;
@@ -245,7 +245,7 @@ public class LinearRoadManager : MonoBehaviour
             if (straightsNeededBeforeNextTurn > 0) straightsNeededBeforeNextTurn--;
         }
 
-        if (piece.rigthTurn) turnBalanceScore++;
+        if (piece.rightTurn) turnBalanceScore++;
         else if (piece.leftTurn) turnBalanceScore--;
         else
         {

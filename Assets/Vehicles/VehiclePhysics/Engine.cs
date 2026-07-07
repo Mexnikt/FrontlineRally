@@ -5,6 +5,10 @@ public class Engine : MonoBehaviour
     public EngineSettings settings;
     public Transmission transmission;
 
+    [Header("Reverse Speed Limiter")]
+    [Tooltip("Assign the main car Rigidbody here")]
+    public Rigidbody vehicleRb; 
+
     [Header("Audio Sources (Assign in Inspector)")]
     public AudioSource[] unloadedSources;
     public AudioSource[] loadedSources;
@@ -24,7 +28,7 @@ public class Engine : MonoBehaviour
 
     private PlayerControls controls;
     private bool isRevLimiting = false;
-    private float activeMaxRPM; // <-- ADDED: Tracks the true redline for the current gear
+    private float activeMaxRPM;
 
     void Awake()
     {
@@ -70,18 +74,15 @@ public class Engine : MonoBehaviour
 
     private void SimulateEngineDynamics()
     {
-        // 1. Establish the redline
+        // --- CHANGE 1: REMOVED BACKWARD RPM LIMIT ---
+        // The engine is now allowed to freely rev to its true maxRPM even in reverse.
+        // We will restrict the speed via torque in the CalculatePerformance method instead.
         activeMaxRPM = settings.maxRPM;
-        if (transmission != null && transmission.currentGear == -1)
-        {
-            activeMaxRPM = Mathf.Min(settings.maxRPM, settings.backwardRPM);
-        }
 
         float targetRPM = Mathf.Lerp(settings.idleRPM, activeMaxRPM + 100f, throttleInput);
         float baseRevSpeed = settings.engineInertia * settings.pedalResponse * Time.fixedDeltaTime;
         float revSpeed = Mathf.Lerp(baseRevSpeed * 2.5f, baseRevSpeed, simulatedLoad);
 
-        // --- REV LIMITER LOGIC ---
         if (isRevLimiting)
         {
             currentRPM -= (settings.engineInertia * Time.fixedDeltaTime * 1.5f);
@@ -93,13 +94,11 @@ public class Engine : MonoBehaviour
         }
         else
         {
-            // Only naturally rev if the transmission isn't fully locking our speed
             if (simulatedLoad < 1f)
             {
                 currentRPM = Mathf.MoveTowards(currentRPM, targetRPM, revSpeed);
             }
 
-            // If the wheels OR the natural revving push us over the limit, trigger the limiter!
             if (currentRPM >= activeMaxRPM)
             {
                 isRevLimiting = true;
@@ -111,9 +110,6 @@ public class Engine : MonoBehaviour
 
     private void CalculatePerformance()
     {
-        // --- 1. ENGINE BRAKING ---
-        // When throttle is 0, the engine acts as a giant air pump and resists rotation.
-        // We apply 15% of max torque as a negative drag force.
         float engineBrakingTorque;
         if (currentRPM > settings.idleRPM + 250)
         {
@@ -123,19 +119,39 @@ public class Engine : MonoBehaviour
         {
             engineBrakingTorque = 0f;
         }
-        // --- 2. PHYSICAL FUEL CUT ---
-        // If we hit the rev limiter, immediately drop torque to simulate a fuel cut.
+
         if (isRevLimiting || currentRPM > activeMaxRPM)
         {
             currentTorque = engineBrakingTorque;
         }
         else
         {
-            // Blend smoothly between engine braking (0 throttle) and applied power (1 throttle)
             float rpmPercentage = currentRPM / settings.maxRPM;
             float torqueCapacity = settings.torqueCurve != null ? settings.torqueCurve.Evaluate(rpmPercentage) * settings.torque : settings.torque;
 
             currentTorque = Mathf.Lerp(engineBrakingTorque, torqueCapacity, throttleInput);
+
+            // --- CHANGE 2: SOFT SPEED-BASED REVERSE LIMITER ---
+            if (transmission != null && transmission.currentGear == -1 && vehicleRb != null)
+            {
+                // Get the physical speed of the car moving backward
+                Vector3 localVelocity = vehicleRb.transform.InverseTransformDirection(vehicleRb.linearVelocity);
+                float reverseSpeedKPH = -localVelocity.z * 3.6f; 
+
+                if (reverseSpeedKPH > 0f)
+                {
+                    // Start fading out the torque 5 KPH before we hit the max speed.
+                    // This prevents the bang-bang jerk and holds the car at a steady velocity.
+                    float fadeStart = settings.backwardMaxSpeed - 5f;
+                    float reversePowerMux = 1f - Mathf.Clamp01((reverseSpeedKPH - fadeStart) / 5f);
+                    
+                    // Only restrict positive driving torque; leave engine braking fully intact
+                    if (currentTorque > 0f)
+                    {
+                        currentTorque *= reversePowerMux;
+                    }
+                }
+            }
         }
 
         currentPower = (currentTorque * currentRPM) / 5252f;
@@ -215,7 +231,5 @@ public class Engine : MonoBehaviour
 
     public float GetCurrentTorque() => currentTorque;
 
-    // --- REMOVED HARD CLAMP --- 
-    // Allow the true wheel speed to reflect on the engine so the fuel cut logic can catch over-revving
     public void ForceRPM(float transmissionRPM) => currentRPM = transmissionRPM;
 }

@@ -136,9 +136,22 @@ public class VehicleWheelDrive : MonoBehaviour
         for (int i = 0; i < suspension.rayAnchors.Length; i++)
         {
             if (steerableWheels[i])
-                suspension.rayAnchors[i].localRotation = Quaternion.Euler(0f, currentSteerAngle, 0f);
+            {
+                // Simple Ackermann approximation
+                // If turning right (positive angle), the left wheel (x < 0) is on the outside, so it turns slightly less.
+                float localX = suspension.rayAnchors[i].localPosition.x;
+                float ackermannMultiplier = 1f;
+
+                if (currentSteerAngle > 0.1f && localX < 0) ackermannMultiplier = 0.85f; // Outside wheel turns 15% less
+                else if (currentSteerAngle < -0.1f && localX > 0) ackermannMultiplier = 0.85f; 
+
+                float finalAngle = currentSteerAngle * ackermannMultiplier;
+                suspension.rayAnchors[i].localRotation = Quaternion.Euler(0f, finalAngle, 0f);
+            }
             else
+            {
                 suspension.rayAnchors[i].localRotation = Quaternion.identity;
+            }
         }
     }
 
@@ -150,7 +163,7 @@ public class VehicleWheelDrive : MonoBehaviour
 
         bool isGrounded = Physics.Raycast(anchor.position, -anchor.up, out RaycastHit hit, suspension.settings.maxLength);
 
-        // --- FIX 1: Move Torque calculation UP so airborne wheels can use it ---
+        // Move Torque calculation UP so airborne wheels can use it
         float gearDir = (transmission.currentGear == -1) ? -1f : (transmission.currentGear == 0) ? 0f : 1f;
         float appliedTorque = drivableWheels[index] ? availableTorque * gearDir : 0f;
 
@@ -166,7 +179,7 @@ public class VehicleWheelDrive : MonoBehaviour
             }
             else
             {
-                // --- FIX 2: Apply Engine Torque in the air ---
+                // Apply Engine Torque in the air
                 float wheelInertia = 2.5f;
                 float angularAcceleration = appliedTorque / wheelInertia;
                 float targetRPM = wheelRPMs[index] + (angularAcceleration * Time.fixedDeltaTime) * 9.55f;
@@ -180,48 +193,57 @@ public class VehicleWheelDrive : MonoBehaviour
             return;
         }
 
-        // --- ADDED: TOUCHDOWN MOMENTUM DAMPENING ---
-        // If we were airborne last frame but are grounded now, force wheel RPM to match ground speed
+        // TOUCHDOWN MOMENTUM DAMPENING
         if (!wasGroundedLastFrame[index])
         {
-            // Convert linear speed relative to ground into angular RPM: RPM = (V / (2 * pi * R)) * 60
             float targetGroundRPM = (contactLngVelocity / (2f * Mathf.PI * settings.wheelRadius)) * 60f;
-
-            // A 0.85 Lerp factor simulates the heavy rubber instantly biting into the dirt and bleeding energy
             wheelRPMs[index] = Mathf.Lerp(wheelRPMs[index], targetGroundRPM, 0.85f);
         }
-        wasGroundedLastFrame[index] = true; // Save state for grounded frame
+        wasGroundedLastFrame[index] = true;
 
         float wheelSurfaceSpeed = (wheelRPMs[index] / 60f) * (2f * Mathf.PI * settings.wheelRadius);
         float vWheelDelta = wheelSurfaceSpeed - contactLngVelocity;
 
-        float denom = Mathf.Max(Mathf.Abs(contactLngVelocity), 0.1f);
-        float lngSlipRatio = Mathf.Clamp(vWheelDelta / denom, -1f, 1f);
-        float latSlipRatio = Mathf.Clamp(contactLatVelocity / denom, -1f, 1f);
+        // --- FIX 1: Split Denominators ---
+        // denomLng stays small (0.2f) so you get sharp tire bite when launching.
+        // denomLat is raised (1.5f) to completely suppress the low-speed Y-axis wobble.
+        float denomLng = Mathf.Max(Mathf.Abs(contactLngVelocity), 0.2f);
+        float denomLat = Mathf.Max(Mathf.Abs(contactLngVelocity), 1.5f);
+        
+        float lngSlipRatio = Mathf.Clamp(vWheelDelta / denomLng, -1f, 1f);
+        float latSlipRatio = Mathf.Clamp(contactLatVelocity / denomLat, -1f, 1f);
 
         float smoothLngSign = Mathf.Clamp(lngSlipRatio / 0.05f, -1f, 1f);
         float smoothLatSign = Mathf.Clamp(contactLatVelocity / 0.1f, -1f, 1f);
 
+        // Calculate Longitudinal Target
         float lngSlipTarget = lngSlipCurve.Evaluate(Mathf.Abs(lngSlipRatio)) * smoothLngSign * lngMu;
         if (Mathf.Abs(contactLngVelocity) < vLow && brakeInput > 0f)
         {
             lngSlipTarget = -contactLngVelocity / vLow;
         }
 
-        if (useIntegration)
-        {
-            float lngCoeff = Mathf.Clamp01(Mathf.Abs(vWheelDelta) / relaxLng * Time.fixedDeltaTime);
-            lngSlips[index] += (lngSlipTarget - lngSlips[index]) * lngCoeff;
-        }
-        else lngSlips[index] = lngSlipTarget;
-
+        // Calculate Lateral Target
         float latSlipTarget = latSlipCurve.Evaluate(Mathf.Abs(latSlipRatio)) * -smoothLatSign * latMu;
+
+        // --- FIX 2: Prevent Integrator Freeze ---
         if (useIntegration)
         {
-            float latCoeff = Mathf.Clamp01(Mathf.Abs(contactLatVelocity) / relaxLat * Time.fixedDeltaTime);
+            // Enforcing a minimum 0.5f threshold ensures that even at a dead stop, 
+            // trapped lateral forces can bleed out to 0, stopping the wobble.
+            float integrationSpeed = Mathf.Max(Mathf.Abs(contactLngVelocity), Mathf.Abs(wheelSurfaceSpeed), 0.5f);
+            
+            float lngCoeff = Mathf.Clamp01(integrationSpeed / relaxLng * Time.fixedDeltaTime);
+            lngSlips[index] += (lngSlipTarget - lngSlips[index]) * lngCoeff;
+
+            float latCoeff = Mathf.Clamp01(integrationSpeed / relaxLat * Time.fixedDeltaTime);
             latSlips[index] += (latSlipTarget - latSlips[index]) * latCoeff;
         }
-        else latSlips[index] = latSlipTarget;
+        else
+        {
+            lngSlips[index] = lngSlipTarget;
+            latSlips[index] = latSlipTarget;
+        }
 
         float massPerWheel = rb.mass / suspension.rayAnchors.Length;
         float normalForce = massPerWheel * 9.81f;
@@ -231,9 +253,7 @@ public class VehicleWheelDrive : MonoBehaviour
 
         rb.AddForceAtPosition(anchor.forward * finalLngForce + anchor.right * finalLatForce, anchor.position);
 
-        // --- 4. UPDATE WHEEL RPM ---
-        // (Removed duplicate gearDir and appliedTorque declarations here)
-
+        // UPDATE WHEEL RPM
         float rawFrictionTorque = finalLngForce * settings.wheelRadius;
         float maxFrictionLimit = Mathf.Abs(appliedTorque) + 200f;
         float frictionTorque = Mathf.Clamp(rawFrictionTorque, -maxFrictionLimit, maxFrictionLimit);
@@ -243,12 +263,6 @@ public class VehicleWheelDrive : MonoBehaviour
         if (brakeInput > 0.05f && Mathf.Abs(contactLngVelocity) < 0.2f)
         {
             wheelRPMs[index] = 0f;
-
-            if (appliedTorque == 0)
-            {
-                rb.linearVelocity = Vector3.Lerp(rb.linearVelocity, Vector3.zero, Time.fixedDeltaTime * 2.5f);
-                rb.angularVelocity = Vector3.Lerp(rb.angularVelocity, Vector3.zero, Time.fixedDeltaTime * 2.5f);
-            }
         }
         else if (brakeInput > 0.05f)
         {

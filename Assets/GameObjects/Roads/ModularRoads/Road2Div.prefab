@@ -570,6 +570,7 @@ GameObject:
   - component: {fileID: 2698476968925884343}
   - component: {fileID: 6101610454730436214}
   - component: {fileID: 5454914738675629916}
+  - component: {fileID: 1913579460587217371}
   m_Layer: 0
   m_Name: Road2Div
   m_TagString: Untagged
@@ -678,6 +679,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 5981473199916266887, guid: 6bfe674fa497b31459a62e26b5bafb54, type: 3}
+--- !u!205 &1913579460587217371
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4645843032285304944}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 1
+  m_AnimateCrossFading: 1
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.003
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &5246340564693903878
 GameObject:
   m_ObjectHideFlags: 0

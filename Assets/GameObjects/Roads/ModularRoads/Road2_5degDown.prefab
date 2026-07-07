@@ -278,6 +278,7 @@ GameObject:
   - component: {fileID: 1582235953207950472}
   - component: {fileID: 1331966003650260835}
   - component: {fileID: 4175389079231261910}
+  - component: {fileID: 7948787171991052075}
   m_Layer: 0
   m_Name: Road2_5degDown
   m_TagString: Untagged
@@ -384,6 +385,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5728282118122725310, guid: 6bfe674fa497b31459a62e26b5bafb54, type: 3}
+--- !u!205 &7948787171991052075
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2614715184431155942}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 1
+  m_AnimateCrossFading: 1
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.003
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &2910175556153397934
 GameObject:
   m_ObjectHideFlags: 0

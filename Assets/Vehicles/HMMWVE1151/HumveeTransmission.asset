@@ -22,6 +22,6 @@ MonoBehaviour:
   shiftTime: 0.7
   automatic: 1
   ecoShiftRPM: 2500
-  sportShiftRPM: 3500
+  sportShiftRPM: 4000
   downshiftRPM: 2000
   whine: {fileID: 0}

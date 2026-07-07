@@ -9923,7 +9923,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2128786476}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &2128786478
 Camera:
   m_ObjectHideFlags: 0

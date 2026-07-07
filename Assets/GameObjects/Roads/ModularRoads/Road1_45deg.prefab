@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3694567051735064299}
   - component: {fileID: 369625998270993591}
   - component: {fileID: 4735829137633603252}
+  - component: {fileID: 1141575871428619902}
   m_Layer: 0
   m_Name: Road1_45deg
   m_TagString: Untagged
@@ -115,6 +116,25 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4802374988075854243, guid: 6bfe674fa497b31459a62e26b5bafb54, type: 3}
+--- !u!205 &1141575871428619902
+LODGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322491716240410855}
+  serializedVersion: 3
+  m_LocalReferencePoint: {x: 0, y: 0, z: 0}
+  m_Size: 1
+  m_FadeMode: 1
+  m_AnimateCrossFading: 1
+  m_LastLODIsBillboard: 0
+  m_LODs:
+  - screenRelativeHeight: 0.003
+    fadeTransitionWidth: 0
+    renderers: []
+  m_Enabled: 1
+  m_GlobalIlluminationLOD: 0
 --- !u!1 &4036836945262668706
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,7 +8,6 @@ public class EngineSettings : ScriptableObject
     public float torque = 300f; //In Nm
     public float idleRPM = 800f;
     public float maxRPM = 6000f;
-    public float backwardRPM = 1500f; //Max RPM when in reverse
     public float backwardMaxSpeed = 20.0f; 
     [Range(0f, 1f)]
     public float pedalResponse = 0.5f;

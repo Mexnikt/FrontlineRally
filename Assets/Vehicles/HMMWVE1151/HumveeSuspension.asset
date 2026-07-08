@@ -15,7 +15,7 @@ MonoBehaviour:
   minLength: 0.6
   neutralLength: 0.85
   maxLength: 0.93
-  springStrength: 70000
+  springStrength: 100000
   springDamper: 5000
   extensionSpeed: 5
   compressionSpeed: 50

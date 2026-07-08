@@ -319,10 +319,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 330967283451013077, guid: ae9f9cfe8a60beb459c743609655160b, type: 3}
-      propertyPath: m_RenderPostProcessing
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7801509357973098583, guid: ae9f9cfe8a60beb459c743609655160b, type: 3}
       propertyPath: m_Name
       value: Hummer
@@ -391,6 +387,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3279038099838959260, guid: b3ea061c5dc8f4d70bc726f5dc02bdcf, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3401842234855344768, guid: b3ea061c5dc8f4d70bc726f5dc02bdcf, type: 3}
       propertyPath: endPiece
       value: 
@@ -409,7 +409,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3401842234855344768, guid: b3ea061c5dc8f4d70bc726f5dc02bdcf, type: 3}
       propertyPath: roadPrefabs.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3401842234855344768, guid: b3ea061c5dc8f4d70bc726f5dc02bdcf, type: 3}
       propertyPath: 'roadPrefabs.Array.data[0]'
@@ -423,6 +423,10 @@ PrefabInstance:
       propertyPath: 'roadPrefabs.Array.data[2]'
       value: 
       objectReference: {fileID: 5926490306566281600, guid: 8271005af830249858fe2ae46d22d2f1, type: 3}
+    - target: {fileID: 3401842234855344768, guid: b3ea061c5dc8f4d70bc726f5dc02bdcf, type: 3}
+      propertyPath: 'roadPrefabs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 5926490306566281600, guid: ef329de96f4764909bf00c612d597d7c, type: 3}
     - target: {fileID: 4017684060573495252, guid: b3ea061c5dc8f4d70bc726f5dc02bdcf, type: 3}
       propertyPath: m_Name
       value: Manager

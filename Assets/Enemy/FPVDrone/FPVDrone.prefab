@@ -831,16 +831,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPVDrone
   targetTag: Player
   activateDistance: 350
-  chargeDistance: 20
-  heightOffset: 0
-  centerOffset: 0
-  thrustPower: 25
-  rotationSpeed: 5
+  descendDistance: 75
+  chargeDistance: 25
+  heightOffset: 7
+  thrustPower: 15
+  rotationSpeed: 100
   maxTiltAngle: 45
-  maxTurnDegreesPerSec: 100
-  airResistance: 0.9
-  chargeTurningMultiplier: 0.05
-  chargeThrustMultiplier: 3
+  maxTurnDegreesPerSec: 125
+  airResistance: 1
+  chargeTurningMultiplier: 0.5
+  chargeThrustMultiplier: 1.5
   bladeVisuals:
   - {fileID: 8928156909392917517}
   - {fileID: 5587014809490931219}

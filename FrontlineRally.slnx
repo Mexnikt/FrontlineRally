@@ -1,5 +1,7 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
+  <Project Path="MPUIKit.Editor.csproj" />
+  <Project Path="MPUIKit.csproj" />
   <Project Path="sc.skyboxes.demo.runtime.csproj" />
 </Solution>

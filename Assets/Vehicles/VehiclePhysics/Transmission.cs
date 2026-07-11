@@ -135,8 +135,8 @@ public class Transmission : MonoBehaviour
     {
         if (isShifting) return;
 
-        if (controls.Driver.ShiftUp.triggered) InitiateShift(1);
-        else if (controls.Driver.ShiftDown.triggered) InitiateShift(-1);
+        if (controls.Driver.ShiftUp.triggered) ShiftToDrive();
+        else if (controls.Driver.ShiftDown.triggered) ShiftToReverse();
     }
 
     private void ProcessAutomaticShifting()
@@ -154,6 +154,29 @@ public class Transmission : MonoBehaviour
         if (targetGear > settings.gearRatios.Length || targetGear < -1) return;
 
         currentGear = targetGear;
+        isShifting = true;
+        clutchEngagement = 0f;
+        shiftTimer = settings.shiftTime;
+
+        autoShiftCooldownTimer = settings.shiftTime + 1.0f;
+    }
+
+    private void ShiftToDrive()
+    {
+        if (currentGear >= 1) return;
+
+        currentGear = 1;
+        isShifting = true;
+        clutchEngagement = 0f;
+        shiftTimer = settings.shiftTime;
+
+        autoShiftCooldownTimer = settings.shiftTime + 1.0f;
+    }
+    private void ShiftToReverse()
+    {
+        if (currentGear == -1) return;
+
+        currentGear = -1;
         isShifting = true;
         clutchEngagement = 0f;
         shiftTimer = settings.shiftTime;

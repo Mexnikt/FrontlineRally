@@ -834,7 +834,7 @@ MonoBehaviour:
   descendDistance: 75
   chargeDistance: 25
   heightOffset: 7
-  thrustPower: 15
+  thrustPower: 20
   rotationSpeed: 100
   maxTiltAngle: 45
   maxTurnDegreesPerSec: 125

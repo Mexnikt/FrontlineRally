@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a5ea0bfb4c91b142a02b10267efa79c, type: 3}
   m_Name: HumveeEngine
   m_EditorClassIdentifier: Assembly-CSharp::EngineSettings
-  power: 200
-  torque: 515
+  power: 220
+  torque: 550
   idleRPM: 750
   maxRPM: 4300
-  backwardRPM: 1500
   backwardMaxSpeed: 20
   pedalResponse: 0.5
   torqueCurve:

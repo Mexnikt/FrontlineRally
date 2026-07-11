@@ -17,6 +17,6 @@ MonoBehaviour:
   minSpawnRadius: 150
   maxSpawnRadius: 300
   spawnInterval: 10
-  spawnChance: 0.1
+  spawnChance: 0.3
   dronePrefabs:
   - {fileID: 5416397286541702960, guid: a779e9c7720914aaf8cad462870f4ba2, type: 3}

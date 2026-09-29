@@ -26,21 +26,40 @@ public class Engine : MonoBehaviour
     [Range(0f, 1f)]
     public float simulatedLoad = 1f;
 
+    [Header("Cutscene Override")]
+    [Tooltip("Check this during Timeline cutscenes to animate throttle manually")]
+    public bool isCutscene = false;
+    [Range(0f, 1f)]
+    public float cutsceneThrottle = 0f;
+
     private PlayerControls controls;
     private bool isRevLimiting = false;
     private float activeMaxRPM;
+    private bool wasCutscene = false; // Tracks cutscene state switches to toggle input maps
 
     void Awake()
     {
         controls = new PlayerControls();
     }
 
-    void OnEnable() => controls.Driver.Enable();
-    void OnDisable() => controls.Driver.Disable();
+    void OnEnable()
+    {
+        // Only enable player inputs at start if we aren't starting in a cutscene
+        if (!isCutscene)
+        {
+            controls.Driver.Enable();
+        }
+    }
+
+    void OnDisable()
+    {
+        controls.Driver.Disable();
+    }
 
     void Start()
     {
         currentRPM = settings.idleRPM;
+        wasCutscene = isCutscene;
 
         StartAudioBank(unloadedSources);
         StartAudioBank(loadedSources);
@@ -50,8 +69,22 @@ public class Engine : MonoBehaviour
     {
         if (settings == null) return;
 
-        Vector2 moveInput = controls.Driver.Move.ReadValue<Vector2>();
-        float targetThrottle = Mathf.Clamp01(moveInput.y);
+        // Dynamically enable/disable control map if the cutscene state changes
+        HandleCutsceneInputState();
+
+        float targetThrottle = 0f;
+
+        if (isCutscene)
+        {
+            // Set throttle strictly from our Timeline keyframe slider
+            targetThrottle = cutsceneThrottle;
+        }
+        else
+        {
+            // Normal player control input
+            Vector2 moveInput = controls.Driver.Move.ReadValue<Vector2>();
+            targetThrottle = Mathf.Clamp01(moveInput.y);
+        }
 
         if (transmission != null && transmission.isShifting)
         {
@@ -64,6 +97,27 @@ public class Engine : MonoBehaviour
         UpdateEngineAudio();
     }
 
+    /// <summary>
+    /// Actively shuts down or spins up the action map depending on isCutscene.
+    /// </summary>
+    private void HandleCutsceneInputState()
+    {
+        if (isCutscene != wasCutscene)
+        {
+            if (isCutscene)
+            {
+                controls.Driver.Disable();
+                Debug.Log($"[{gameObject.name}] Cutscene Active: Disabling all driver input maps.");
+            }
+            else
+            {
+                controls.Driver.Enable();
+                Debug.Log($"[{gameObject.name}] Cutscene Ended: Restoring driver control maps.");
+            }
+            wasCutscene = isCutscene;
+        }
+    }
+
     void FixedUpdate()
     {
         if (settings == null) return;
@@ -74,9 +128,6 @@ public class Engine : MonoBehaviour
 
     private void SimulateEngineDynamics()
     {
-        // --- CHANGE 1: REMOVED BACKWARD RPM LIMIT ---
-        // The engine is now allowed to freely rev to its true maxRPM even in reverse.
-        // We will restrict the speed via torque in the CalculatePerformance method instead.
         activeMaxRPM = settings.maxRPM;
 
         float targetRPM = Mathf.Lerp(settings.idleRPM, activeMaxRPM + 100f, throttleInput);
@@ -131,21 +182,16 @@ public class Engine : MonoBehaviour
 
             currentTorque = Mathf.Lerp(engineBrakingTorque, torqueCapacity, throttleInput);
 
-            // --- CHANGE 2: SOFT SPEED-BASED REVERSE LIMITER ---
             if (transmission != null && transmission.currentGear == -1 && vehicleRb != null)
             {
-                // Get the physical speed of the car moving backward
                 Vector3 localVelocity = vehicleRb.transform.InverseTransformDirection(vehicleRb.linearVelocity);
                 float reverseSpeedKPH = -localVelocity.z * 3.6f; 
 
                 if (reverseSpeedKPH > 0f)
                 {
-                    // Start fading out the torque 5 KPH before we hit the max speed.
-                    // This prevents the bang-bang jerk and holds the car at a steady velocity.
                     float fadeStart = settings.backwardMaxSpeed - 5f;
                     float reversePowerMux = 1f - Mathf.Clamp01((reverseSpeedKPH - fadeStart) / 5f);
                     
-                    // Only restrict positive driving torque; leave engine braking fully intact
                     if (currentTorque > 0f)
                     {
                         currentTorque *= reversePowerMux;
@@ -167,6 +213,7 @@ public class Engine : MonoBehaviour
             {
                 src.loop = true;
                 src.volume = 0f;
+                src.mute = true; 
                 if (!src.isPlaying) src.Play();
             }
         }
@@ -219,11 +266,33 @@ public class Engine : MonoBehaviour
             if (i == lowerIndex) targetVolume = (1f - blendFactor) * masterBankVolume;
             else if (i == upperIndex) targetVolume = blendFactor * masterBankVolume;
 
-            float clipNativeRPM = (i < settings.clipRPMs.Length) ? settings.clipRPMs[i] : settings.idleRPM;
-            float targetPitch = currentRPM / Mathf.Max(1f, clipNativeRPM);
+            if (targetVolume <= 0.001f)
+            {
+                if (!sources[i].mute)
+                {
+                    sources[i].mute = true;
+                    sources[i].volume = 0f;
+                }
+                continue; 
+            }
 
-            sources[i].volume = targetVolume;
-            sources[i].pitch = Mathf.Clamp(targetPitch, 0.6f, 2f);
+            if (sources[i].mute)
+            {
+                sources[i].mute = false;
+            }
+
+            float clipNativeRPM = (i < settings.clipRPMs.Length) ? settings.clipRPMs[i] : settings.idleRPM;
+            float targetPitch = Mathf.Clamp(currentRPM / Mathf.Max(1f, clipNativeRPM), 0.6f, 2f);
+
+            if (Mathf.Abs(sources[i].volume - targetVolume) > 0.001f)
+            {
+                sources[i].volume = targetVolume;
+            }
+
+            if (Mathf.Abs(sources[i].pitch - targetPitch) > 0.001f)
+            {
+                sources[i].pitch = targetPitch;
+            }
         }
     }
 

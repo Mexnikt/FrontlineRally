@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f3af5222cfde3e47b1b0b4c054ae934, type: 3}
+  m_Name: WordCollision
+  m_EditorClassIdentifier: Assembly-CSharp::CollisionSettings
+  lowImpact: []
+  mediumImpact:
+  - {fileID: 8300000, guid: e67a3dcc77f346f46b680ec876477ee4, type: 3}
+  highImpact: []
+  lowImpactSpeed: 20
+  highImpactSpeed: 40

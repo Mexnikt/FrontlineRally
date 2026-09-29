@@ -281,22 +281,25 @@ public class VehicleWheelDrive : MonoBehaviour
     }
 
     private void HandleVisualWheelTransforms()
+{
+    // Find the safest loop boundary to prevent out-of-range crashes
+    int wheelCount = Mathf.Min(suspension.visualWheels.Length, suspension.rayAnchors.Length);
+
+    for (int i = 0; i < wheelCount; i++)
     {
-        for (int i = 0; i < suspension.visualWheels.Length; i++)
-        {
-            GameObject visualW = suspension.visualWheels[i];
-            Transform anchor = suspension.rayAnchors[i];
+        GameObject visualW = suspension.visualWheels[i];
+        Transform anchor = suspension.rayAnchors[i];
 
-            if (visualW == null || anchor == null) continue;
+        if (visualW == null || anchor == null) continue;
 
-            float degreesPerSecond = wheelRPMs[i] * 6f;
+        // Calculate and clamp the rolling rotation angle
+        float degreesPerSecond = wheelRPMs[i] * 6f;
+        visualRotationAngles[i] += degreesPerSecond * Time.deltaTime;
+        visualRotationAngles[i] %= 360f;
 
-            visualRotationAngles[i] += degreesPerSecond * Time.deltaTime;
-            visualRotationAngles[i] %= 360f;
-
-            visualW.transform.rotation = anchor.rotation * Quaternion.Euler(visualRotationAngles[i], 0f, 0f);
-        }
+        visualW.transform.rotation = anchor.rotation * Quaternion.Euler(visualRotationAngles[i], 0f, 0f);
     }
+}
 
     private void HandleScreechAudio()
     {
